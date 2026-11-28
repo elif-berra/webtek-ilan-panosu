@@ -1,20 +1,35 @@
-// app.js: ilanlar.json dosyasını okur ve ilanları kart olarak sayfaya basar.
-// Sayfayı Live Server ile açın. file:// ile açılan sayfada fetch çalışmaz.
-
 const ADRES = "ilanlar.json";
+const DEPOLAMA_ANAHTARI = "basvuracaklarim";
 const $ = (secici) => document.querySelector(secici);
 
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let basvuracaklarim = listeyiOku();
 
-// Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
+function listeyiOku() {
+  try {
+    const kayitli = localStorage.getItem(DEPOLAMA_ANAHTARI);
+    const dizi = kayitli ? JSON.parse(kayitli) : [];
+    return Array.isArray(dizi) ? dizi.map(Number) : [];
+  } catch {
+    return [];
+  }
+}
+
+function listeyiKaydet() {
+  localStorage.setItem(DEPOLAMA_ANAHTARI, JSON.stringify(basvuracaklarim));
+}
+
+function sayaciGuncelle() {
+  $("#liste-sayisi").textContent = `Başvuracaklarım: ${basvuracaklarim.length}`;
+}
+
 function durum(tur, mesaj) {
   $("#durum").dataset.durum = tur;
   $("#durum").textContent = mesaj;
 }
 
-// Bir ilan nesnesinden bir kart (<li>) üretir.
 function kart(ilan) {
   const li = document.createElement("li");
   li.className = "kart";
@@ -33,11 +48,16 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+  const listede = basvuracaklarim.includes(ilan.id);
+  const dugme = document.createElement("button");
+  dugme.type = "button";
+  dugme.className = listede ? "basvur secili" : "basvur";
+  dugme.textContent = listede ? "Listemden çıkar" : "Listeme ekle";
+
+  li.append(baslik, firma, bilgi, aciklama, dugme);
   return li;
 }
 
-// Verilen listeyi #ilanlar içine çizer ve durumu günceller.
 function ciz(liste) {
   $("#ilanlar").replaceChildren(...liste.map(kart));
   if (liste.length === 0) durum("bos", "Gösterilecek ilan yok.");
@@ -64,7 +84,26 @@ function suzVeCiz() {
 $("#alan").addEventListener("change", suzVeCiz);
 $("#arama").addEventListener("input", suzVeCiz);
 
+$("#ilanlar").addEventListener("click", (olay) => {
+  const dugme = olay.target.closest(".basvur");
+  if (!dugme) return;
+
+  const kartOgesi = dugme.closest(".kart");
+  const id = Number(kartOgesi.dataset.id);
+
+  if (basvuracaklarim.includes(id)) {
+    basvuracaklarim = basvuracaklarim.filter((item) => item !== id);
+  } else {
+    basvuracaklarim.push(id);
+  }
+
+  listeyiKaydet();
+  sayaciGuncelle();
+  suzVeCiz();
+});
+
 async function baslat() {
+  sayaciGuncelle();
   durum("yukleniyor", "İlanlar yükleniyor…");
   try {
     const yanit = await fetch(ADRES);
