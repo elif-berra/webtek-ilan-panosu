@@ -167,3 +167,16 @@ footer {
   color: var(--ana-koyu);
   font-size: 0.9rem;
 }
+.filtreler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.filtreler > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1 1 220px;
+}
