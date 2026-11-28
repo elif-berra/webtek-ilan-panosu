@@ -78,5 +78,25 @@
     "sehir": "Bursa",
     "sonBasvuru": "2027-01-25",
     "aciklama": "Kampüs ağının izlenmesi, cihaz envanteri ve kullanıcı desteği."
+  },
+  {
+    "id": 9,
+    "pozisyon": "Oyun Geliştirme Stajyeri",
+    "firma": "Mono Gaming",
+    "alan": "sistem",
+    "tur": "staj",
+    "sehir": "İstanbul",
+    "sonBasvuru": "2027-02-20",
+    "aciklama": "C# ve unity kullanarak oyun geliştirme aşamalarını destekleyecek stajyer."
+  },
+  {
+    "id": 10,
+    "pozisyon": "Veri Tabanı Uzman Yardımcısı",
+    "firma": "Poyraz Bilişim",
+    "alan": "veri",
+    "tur": "is",
+    "sehir": "Ankara",
+    "sonBasvuru": "2027-03-01",
+    "aciklama": "Veri tabanı sorgularının iyileştirilmesi ve raporlama tablolarının hazırlanması."
   }
 ]
