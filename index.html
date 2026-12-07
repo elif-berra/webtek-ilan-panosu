@@ -19,7 +19,7 @@
 
   <main>
     <section id="ilanlar-bolumu">
-     <div class="bolum-baslik">
+      <div class="bolum-baslik">
         <h2>İlanlar</h2>
         <span id="liste-sayisi">Başvuracaklarım: 0</span>
       </div>
@@ -67,14 +67,21 @@
             id="telefon"
             name="telefon"
             pattern="05[0-9]{9}"
-            title="05 ile başlayan 11 haneli telefon numarası giriniz (ör. 05321234567)"
+            title="05 ile başlayan 11 rakam giriniz (ör. 05321234567)"
+            placeholder="05XXXXXXXXX"
             required
           >
         </div>
 
         <div>
           <label for="baglanti">GitHub ya da CV bağlantınız:</label>
-          <input type="url" id="baglanti" name="baglanti" required>
+          <input
+            type="url"
+            id="baglanti"
+            name="baglanti"
+            placeholder="https://github.com/kullanici-adi"
+            required
+          >
         </div>
 
         <div>
@@ -89,8 +96,10 @@
         </div>
 
         <div>
-          <input type="checkbox" id="onay" name="onay" required>
-          <label for="onay">Bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.</label>
+          <label for="onay">
+            <input type="checkbox" id="onay" name="onay" required>
+            Bilgilerimin bu başvuru için kullanılmasını kabul ediyorum.
+          </label>
         </div>
 
         <button type="submit">Başvuruyu Gönder</button>
